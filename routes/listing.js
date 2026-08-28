@@ -17,10 +17,6 @@ const upload = multer({ storage })
 
 
 
-// router.get("/" , (req,res) => {
-//     res.send("root is working")
-// });
-
 
 router.route("/")
 .get(wrapAsync(listingController.index ))
