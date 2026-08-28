@@ -1,0 +1,127 @@
+
+<% layout("/layouts/boilerplate") %>
+
+
+
+<body>
+
+    <!-- <h3>All Listings</h3> -->
+    
+       <!-- <form method="GET" action="/listings/new">
+        <button>Create New Listing</button>
+    </form> -->
+
+  
+<div id="filters">
+   <a href="/listings/filter?name=Tranding" class="filter-icon" >
+    <div class="filter">
+       <div><i class="fa-solid fa-fire"></i></div>
+       <p>Tranding</p>
+     </div>
+    </a>
+
+     <a href="/listings/filter?name=Room" class="filter-icon" name="Room">
+     <div class="filter">
+       <div><i class="fa-solid fa-bed"></i></div>
+       <p>Room</p>
+     </div> 
+    </a>
+
+    <a href="/listings/filter?name=Iconic Cities" class="filter-icon">
+    <div class="filter">
+       <div><i class="fa-solid fa-mountain-city"></i></div>
+       <p>Iconic Cities</p>
+    </div>
+    </a>
+
+    <a href="/listings/filter?name=Mountains" class="filter-icon">
+    <div class="filter">
+       <div><i class="fa-solid fa-mountain-sun"></i></div>
+       <p>Mountains</p>
+    </div>
+    </a>
+    
+   <a href="/listings/filter?name=Castles" class="filter-icon" >
+    <div class="filter">
+       <div><i class="fa-brands fa-fort-awesome"></i></div>
+       <p>Castles</p>
+    </div>
+    </a>
+
+   <a href="/listings/filter?name=Pools" class="filter-icon">
+    <div class="filter">
+       <div><i class="fa-solid fa-person-swimming"></i></div>
+       <p>Pools</p>
+    </div> 
+    </a>
+
+    <a href="/listings/filter?name=camping"class="filter-icon" >
+    <div class="filter">
+       <div><i class="fa-solid fa-campground"></i></div>
+       <p>camping</p>
+    </div> 
+    </a>
+
+    <a href="/listings/filter?name=Farms" class="filter-icon">
+    <div class="filter">
+       <div><i class="fa-solid fa-cow"></i></div>
+       <p>Farms</p>
+    </div>
+    </a>
+
+    <a href="/listings/filter?name=Arctic" class="filter-icon">
+    <div class="filter">
+       <div><i class="fa-solid fa-snowflake"></i></div>
+       <p>Arctic</p>
+    </div> 
+    </a>
+
+    <a href="/listings/filter?name=Domes" class="filter-icon">
+     <div class="filter">
+       <div><i class="fa-solid fa-landmark-dome"></i></div>
+       <p>Domes</p>
+    </div>
+    </a>
+
+     <a href="/listings/filter?name=Boats" class="filter-icon" >
+    <div class="filter">
+       <div><i class="fa-solid fa-ship"></i></div>
+       <p>Boats</p>
+    </div> 
+    </a>
+
+    <div class="tax-toggle">
+        <div class="form-check-reverse form-switch">
+           <input class="form-check-input" type="checkbox" role="switch" id="switchCheckDefault">
+           <label class="form-check-label" for="switchCheckDefault">Display total after taxes</label>
+        </div>
+    </div>
+
+</div>
+
+
+<div class="row row-cols-lg-3 row row-cols-md-2 row row-cols-sm-1 mt-3">
+<% for(let listing of allListings) { %>
+    <a href="/listings/<%= listing._id %>" class="listing-link">
+    <div class="card col listing-card " >
+  <img src="<%= listing.image.url %>" class="card-img-top" alt="listing_image" style="height: 20rem;">
+
+    <div class="card-img-overlay">
+
+  </div>
+  <div class="card-body">
+    <p class="card-text">
+        <b><%= listing.title %></b> <br>
+        &#8377;<%= listing.price.toLocaleString("en-IN") %>  / night
+        <i class="tax-info"> &nbsp; &nbsp; +18% GST</i>
+
+    </p>
+  </div>
+</div>
+</a>
+ <% } %>
+</div>
+
+
+    
+</body>
